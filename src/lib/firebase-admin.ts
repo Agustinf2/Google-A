@@ -1,14 +1,21 @@
 import { initializeApp, getApps } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
-import { createRequire } from 'module';
+import fs from 'fs';
+import path from 'path';
 
-const require = createRequire(import.meta.url);
-const firebaseConfig = require('../../firebase-applet-config.json');
+let projectId = process.env.FIREBASE_PROJECT_ID || 'serene-rex-tvr20';
+try {
+  const configPath = path.resolve(process.cwd(), 'firebase-applet-config.json');
+  if (fs.existsSync(configPath)) {
+    const parsed = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
+    if (parsed?.projectId) projectId = parsed.projectId;
+  }
+} catch {
+  // Fallback to default projectId if config file is not bundled in serverless runtime
+}
 
 if (!getApps().length) {
-  initializeApp({
-    projectId: firebaseConfig.projectId,
-  });
+  initializeApp({ projectId });
 }
 
 export const adminAuth = getAuth();

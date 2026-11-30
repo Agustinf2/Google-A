@@ -15,6 +15,6 @@
     { "source": "/api/download/uai-thesis", "destination": "/Faucetta_Agustin_SAP_SeedAndGrow_UAI.docx" },
     { "source": "/api/download/financial-excel", "destination": "/Faucetta_Agustin_SAP_Plan_Financiero_SeedAndGrow.xlsx" },
     { "source": "/api/download/uai-excel", "destination": "/Faucetta_Agustin_SAP_Plan_Financiero_SeedAndGrow.xlsx" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/((?!api/|assets/|.*\\..*).*)", "destination": "/index.html" }
   ]
 }

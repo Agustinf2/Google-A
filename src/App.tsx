@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ScreenView, UserRole, Project, Investment, UserAccount, KycData } from './types';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -18,8 +18,40 @@ import { LegalFaqModal } from './components/LegalFaqModal';
 import { HelpBotModal } from './components/HelpBotModal';
 import { INITIAL_PROJECTS, INITIAL_INVESTMENTS } from './data/mockData';
 
+const SCREEN_TITLES: Record<ScreenView, string> = {
+  landing: 'Seed & Grow – Financiamiento Colectivo Fiduciario Escrow',
+  explorar: 'Explorar Proyectos Productivos – Seed & Grow',
+  seguimiento: 'Seguimiento Técnico y Avance de Obra – Seed & Grow',
+  'hitos-escrow': 'Custodia Escrow Multi-sig Base L2 – Seed & Grow',
+  auditor: 'Panel Pericial Colegiado Matriculado – Seed & Grow',
+  gobernanza: 'Gobernanza y Asambleas de Inversores – Seed & Grow',
+  cartera: 'Mi Cartera y Certificado Fiscal ARCA – Seed & Grow',
+  publicar: 'Publicar Proyecto Fiduciario – Seed & Grow',
+  login: 'Acceso Seguro KYC/UIF – Seed & Grow',
+};
+
 export default function App() {
-  const [currentScreen, setCurrentScreen] = useState<ScreenView>('explorar');
+  const [currentScreen, setCurrentScreen] = useState<ScreenView>('landing');
+
+  useEffect(() => {
+    document.title = SCREEN_TITLES[currentScreen] || SCREEN_TITLES.landing;
+    const canonicalUrl = window.location.origin + window.location.pathname;
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = canonicalUrl;
+
+    let ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (!ogUrl) {
+      ogUrl = document.createElement('meta');
+      ogUrl.setAttribute('property', 'og:url');
+      document.head.appendChild(ogUrl);
+    }
+    ogUrl.content = canonicalUrl;
+  }, [currentScreen]);
   
   // Persist active role in localStorage so user role choice survives reload
   const [userRole, setUserRole] = useState<UserRole>(() => {

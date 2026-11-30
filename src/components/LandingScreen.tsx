@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ScreenView, UserAccount } from '../types';
 import { INITIAL_PROJECTS, LOGO_URL } from '../data/mockData';
 import { LEGAL_FAQS } from '../data/legalFaqData';
+import { ImpactCalculator } from './ImpactCalculator';
 
 interface LandingScreenProps {
   onNavigate: (screen: ScreenView) => void;
@@ -364,6 +365,18 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
           ))}
         </div>
       </section>
+
+      {/* Interactive Impact & Yield Calculator */}
+      <ImpactCalculator
+        onActionClick={() => {
+          if (currentUser) {
+            onNavigate('explorar');
+          } else {
+            onOpenLogin();
+          }
+        }}
+        actionLabel={currentUser ? 'Ir al Catálogo de Proyectos' : 'Iniciar Sesión para Invertir'}
+      />
 
       {/* How Escrow Works in 4 Steps */}
       <section className="space-y-8">

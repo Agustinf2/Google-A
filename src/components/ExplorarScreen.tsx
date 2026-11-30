@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Project, ScreenView } from '../types';
 import { INITIAL_PROJECTS, BIOFABRICA_PROJECT_DETAILS } from '../data/mockData';
+import { ImpactCalculator, ProjectModelId } from './ImpactCalculator';
 
 interface ExplorarScreenProps {
   onNavigate: (screen: ScreenView) => void;
@@ -26,6 +27,47 @@ export const ExplorarScreen: React.FC<ExplorarScreenProps> = ({
       else next.add(id);
       return next;
     });
+  };
+
+  const handleCalculatorAction = (modelId: ProjectModelId) => {
+    if (modelId === 'biofabrica') {
+      onOpenInvestModal({
+        id: BIOFABRICA_PROJECT_DETAILS.id,
+        title: BIOFABRICA_PROJECT_DETAILS.title,
+        category: 'agro',
+        categoryLabel: BIOFABRICA_PROJECT_DETAILS.category,
+        location: BIOFABRICA_PROJECT_DETAILS.location,
+        daysLeft: BIOFABRICA_PROJECT_DETAILS.daysLeft,
+        description: BIOFABRICA_PROJECT_DETAILS.summary,
+        fundedAmount: BIOFABRICA_PROJECT_DETAILS.fundedAmount,
+        goalAmount: BIOFABRICA_PROJECT_DETAILS.goalAmount,
+        percentage: BIOFABRICA_PROJECT_DETAILS.percentage,
+        modality: 'participacion',
+        modalityDetail: 'Participación Comunitaria',
+        creatorName: BIOFABRICA_PROJECT_DETAILS.creator.name,
+        creatorInitials: 'BS',
+        image: BIOFABRICA_PROJECT_DETAILS.heroImage,
+      });
+      return;
+    }
+
+    if (modelId === 'tecnologia') {
+      const techProject =
+        INITIAL_PROJECTS.find((p) => p.category === 'tecnologia') || INITIAL_PROJECTS[1];
+      onOpenInvestModal(techProject);
+      return;
+    }
+
+    if (modelId === 'energia') {
+      const energyProject =
+        INITIAL_PROJECTS.find((p) => p.category === 'energia') || INITIAL_PROJECTS[4];
+      onOpenInvestModal(energyProject);
+      return;
+    }
+
+    const infraProject =
+      INITIAL_PROJECTS.find((p) => p.id === 'raiz-circular') || INITIAL_PROJECTS[2];
+    onOpenInvestModal(infraProject);
   };
 
   const categories = [
@@ -403,6 +445,12 @@ export const ExplorarScreen: React.FC<ExplorarScreenProps> = ({
           })}
         </div>
       </section>
+
+      {/* Interactive Impact & Yield Calculator */}
+      <ImpactCalculator
+        onActionClick={handleCalculatorAction}
+        actionLabel="Simular y Aportar en Proyecto Similar"
+      />
 
       {/* Trust & Guarantee Banner */}
       <section className="rounded-3xl bg-surface-container-low p-8 border border-outline-variant/30">

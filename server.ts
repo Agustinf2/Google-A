@@ -3,7 +3,6 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import * as dotenv from 'dotenv';
 import { GoogleGenAI } from '@google/genai';
-import { createServer as createViteServer } from 'vite';
 import { requireAuth, optionalAuth, type AuthRequest } from './src/middleware/auth.ts';
 import {
   getAllLots,
@@ -772,10 +771,13 @@ Responde siempre en español rioplatense neutro, claro, empático, sin inventar 
   app.use(express.static(path.resolve(__dirname, 'public')));
 
 async function startServer() {
-  const PORT = Number(process.env.PORT) || 3000;
+  const portArgIdx = process.argv.indexOf('--port');
+  const cliPort = portArgIdx !== -1 ? Number(process.argv[portArgIdx + 1]) : undefined;
+  const PORT = cliPort || (process.env.NODE_ENV === 'production' ? Number(process.env.PORT) || 3000 : 3000);
 
   // Frontend integration: Vite middleware in development, static files in production
   if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
@@ -906,7 +908,7 @@ function generateDomainBotReply(message: string): { text: string; actions: Array
   }
 
   return {
-    text: 'Hola, soy **SeedBot**. Puedo asesorarte sobre cómo invertir en proyectos productivos y creativos, cómo funciona el fideicomiso inembargable (CCyCN 1666), el protocolo escrow en Base L2, el panel de peritos colegiados o las métricas de la tesis para la UAI. ¿En qué te gustaría profundizar?',
+    text: 'Hola, soy **SeedBot**. Puedo asesorarte sobre cómo invertir en proyectos productivos, industriales y tecnológicos, cómo funciona el fideicomiso inembargable (CCyCN 1666), el protocolo escrow en Base L2, el panel de peritos colegiados o las métricas de la tesis para la UAI. ¿En qué te gustaría profundizar?',
     actions: [
       { label: 'Explorar Proyectos', screen: 'explorar' },
       { label: 'Ver Pitch Deck', url: '/pitch-deck' },

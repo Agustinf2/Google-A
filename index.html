@@ -3,19 +3,91 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Seed & Grow</title>
-    <meta name="description" content="Plataforma de capital semilla y financiamiento colectivo con custodia escrow inteligente y rendición transparente por hitos para proyectos y startups." />
-    <meta property="og:title" content="Seed & Grow" />
-    <meta property="og:description" content="Plataforma de capital semilla y financiamiento colectivo con custodia escrow inteligente y rendición transparente por hitos para proyectos y startups." />
+    <title>Seed & Grow – Financiamiento Colectivo Fiduciario Escrow</title>
+    <meta name="description" content="Invierte en proyectos productivos, biofábricas e infraestructura con fideicomiso inembargable, custodia escrow en Base L2 y auditoría colegiada." />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="theme-color" content="#012d1d" />
+
+    <!-- OpenGraph Social Share Card -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="Seed & Grow" />
+    <meta property="og:title" content="Seed & Grow – Financiamiento Colectivo Fiduciario Escrow" />
+    <meta property="og:description" content="Invierte en proyectos productivos, biofábricas e infraestructura con fideicomiso inembargable, custodia escrow en Base L2 y auditoría colegiada." />
+    <meta property="og:image" content="/og-cover.jpg" />
+    <meta property="og:image:alt" content="Seed & Grow – Plataforma de Financiamiento Colectivo Fiduciario con Smart Contracts Escrow" />
+
+    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Seed & Grow – Financiamiento Colectivo Fiduciario Escrow" />
+    <meta name="twitter:description" content="Invierte en proyectos productivos, biofábricas e infraestructura con fideicomiso inembargable, custodia escrow en Base L2 y auditoría colegiada." />
+    <meta name="twitter:image" content="/og-cover.jpg" />
+
+    <!-- Schema.org Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Seed & Grow",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "All",
+            "inLanguage": "es-AR",
+            "description": "Plataforma argentina de financiamiento colectivo fiduciario con contratos inteligentes de custodia escrow Multi-sig 3/5 en Base L2, peritaje colegiado vinculante y cumplimiento UIF/CNV/ARCA.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "¿Cómo protege Seed & Grow el capital de los inversores?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Aplica un doble candado: un Fideicomiso Ordinario inembargable (Arts. 1666-1700 del CCyCN) combinado con un Smart Contract Escrow Multi-sig 3/5 en Base L2 que solo libera fondos por hitos verificados por peritos matriculados."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Qué tipo de proyectos se financian en Seed & Grow?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Proyectos productivos, biofábricas, plantas industriales, infraestructura y obras civiles, software, tecnología, energías limpias y bioinsumos de la economía real."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Se puede invertir en pesos argentinos o solo en criptomonedas?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Seed & Grow cuenta con Rampa Dual Fiat-Crypto para aportar en Pesos Argentinos (CBU/CVU y Mercado Pago) o en USDC sobre Base L2, emitiendo certificados fiscales para ARCA."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
   </head>
   <body class="bg-[#fef8f3] text-[#1d1b19] antialiased selection:bg-[#92f7c3] selection:text-[#012d1d]">
-    <div id="root"></div>
+    <div id="root">
+      <noscript>
+        <main style="max-width:780px;margin:48px auto;padding:24px;font-family:sans-serif;color:#1d1b19;">
+          <h1>Seed &amp; Grow – Capital Semilla con Custodia Escrow Inteligente</h1>
+          <p>Plataforma de financiamiento colectivo fiduciario en Argentina (CCyCN Art. 1666) para proyectos productivos, biofábricas, infraestructura, energías limpias y tecnología con custodia Multi-sig 3/5 en Base L2 y panel pericial colegiado.</p>
+        </main>
+      </noscript>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
