@@ -25,6 +25,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   const [walletProviderName, setWalletProviderName] = useState('Billetera Web3');
   const [customGoogleEmail, setCustomGoogleEmail] = useState('');
   const [showCustomGoogleInput, setShowCustomGoogleInput] = useState(false);
+  const [resetNotice, setResetNotice] = useState<string | null>(null);
 
   useEffect(() => {
     if (typeof window !== 'undefined' && (window as any).ethereum) {
@@ -338,10 +339,25 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             <div>
               <div className="flex justify-between items-center mb-1">
                 <label className="font-semibold text-on-surface">Contraseña</label>
-                <a href="#" className="text-primary hover:underline font-semibold text-[11px]">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setResetNotice(
+                      email
+                        ? `Te enviaremos instrucciones de recuperación a ${email}. También puedes ingresar directamente con tu cuenta de Google.`
+                        : 'Ingresa tu correo electrónico arriba o accede directamente con tu cuenta de Google.'
+                    )
+                  }
+                  className="text-primary hover:underline font-semibold text-[11px] cursor-pointer"
+                >
                   ¿Olvidaste tu contraseña?
-                </a>
+                </button>
               </div>
+              {resetNotice && (
+                <div className="mb-2 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-900">
+                  {resetNotice}
+                </div>
+              )}
               <div className="relative">
                 <input
                   type={showPassword ? 'text' : 'password'}

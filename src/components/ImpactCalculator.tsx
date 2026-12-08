@@ -8,6 +8,7 @@ import {
   CartesianGrid,
   Tooltip,
 } from 'recharts';
+import { USD_TO_ARS_RATE } from '../data/mockData';
 
 export type ProjectModelId = 'biofabrica' | 'infraestructura' | 'tecnologia' | 'energia';
 type ScenarioId = 'conservador' | 'base' | 'optimo';
@@ -200,7 +201,7 @@ const SCENARIO_LABELS: Record<ScenarioId, { label: string; note: string }> = {
 const QUICK_AMOUNTS = [500, 1500, 5000, 15000];
 const QUICK_HORIZONS = [12, 18, 24, 36];
 const BANK_BENCHMARK_APR = 3.5; // Referencia plazo fijo tradicional en USD
-const ARS_REF_RATE = 1140; // Referencia MEP/CBU informativa
+const ARS_REF_RATE = USD_TO_ARS_RATE; // Referencia MEP/CBU unificada
 
 interface ImpactCalculatorProps {
   onActionClick?: (modelId: ProjectModelId, amountUSDC: number) => void;

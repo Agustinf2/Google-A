@@ -1,6 +1,7 @@
 import { Project, Milestone, Investment } from '../types';
 
-export const LOGO_URL = 'https://lh3.googleusercontent.com/aida/AEtjO1WTnfBMA_cdl_Fx2m4D1g6t7u7R63D0FIOj0nPNOujlyKekfamOiaf_h-tgpyRIBReCoO_yr0zicM6ZjQZVt9W2LzWD0SEAOfX3A4oTym6UhVWxKGIhRIgFo4Rc6seVDpW1Nled-uqbA4GvD2Z_frS1aBF9chHmt6eByJJdxWrcU1ytFwCQoe-fAUXewHzJNwPigpFjLl8ImpNtRrX9V5OtAlRRSd4OWj-9fQG_QiOKUn42aQyTAXKZ_Kc';
+export const LOGO_URL = '/logo-seedgrow.svg';
+export const USD_TO_ARS_RATE = 1280; // Referencia MEP/CBU unificada (1 USDC = $1.280 ARS)
 
 export const INITIAL_PROJECTS: Project[] = [
   {
@@ -90,7 +91,7 @@ export const INITIAL_PROJECTS: Project[] = [
     modalityDetail: 'Participación en Dividendos',
     creatorName: 'Lucas Benítez',
     creatorInitials: 'VG',
-    image: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=600&q=80',
     isBookmarked: false,
   },
   {
@@ -287,7 +288,7 @@ export const BIOFABRICA_PROJECT_DETAILS = {
   summary: 'Construcción y puesta en marcha de una biofábrica comunitaria de 180m² equipada con biorreactores termófilos para producir 12.000 litros anuales de biofertilizante nativo enriquecido, reemplazando agrotóxicos en 60 fincas de pequeños productores de las sierras.',
   heroImage: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80',
   secondaryImages: [
-    'https://images.unsplash.com/photo-1592417817098-8f3d6910985c?auto=format&fit=crop&w=600&q=80',
+    'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80',
     'https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=600&q=80',
     'https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=600&q=80',
   ],
@@ -646,7 +647,7 @@ export const GOVERNANCE_DATA = {
         inEscrow: 35000,
       },
       roadmapAdherence: 95,
-      image: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=400&q=80',
+      image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=400&q=80',
     },
     {
       id: 'nexo-salud',

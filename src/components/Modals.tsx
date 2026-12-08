@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Project, UserAccount } from '../types';
+import { USD_TO_ARS_RATE } from '../data/mockData';
 
 interface InvestModalProps {
   project: Project | null;
@@ -16,7 +17,7 @@ export const InvestModal: React.FC<InvestModalProps> = ({
   onConfirmInvest,
   currentUser,
 }) => {
-  const FX_RATE = 1280; // 1 USDC = $1,280 ARS
+  const FX_RATE = USD_TO_ARS_RATE; // Referencia unificada (1 USDC = $1.280 ARS)
   const [currency, setCurrency] = useState<'USD' | 'ARS'>('USD');
   const [amountUsd, setAmountUsd] = useState<number>(100);
   const [paymentMethod, setPaymentMethod] = useState<'bank_ars' | 'mp_ars' | 'usdc_base'>('bank_ars');

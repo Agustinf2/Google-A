@@ -10,6 +10,7 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegalFaq }) => {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [infoModal, setInfoModal] = useState<'terms' | 'privacy' | null>(null);
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -113,7 +114,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegalFaq }) =>
               </li>
               <li>
                 <button onClick={() => onNavigate('explorar')} className="hover:text-[#012d1d] transition-colors cursor-pointer text-left">
-                  Energía Limpia &amp; Obras Civiles
+                  Infraestructura &amp; Obras Civiles
                 </button>
               </li>
             </ul>
@@ -151,10 +152,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegalFaq }) =>
 
         {/* Bottom strip */}
         <div className="pt-6 border-t border-[#ece7e2] flex flex-col sm:flex-row items-center justify-between gap-4 text-[#414844] text-[11px] font-bold">
-          <p>© 2025 Seed &amp; Grow Co-op. Todos los derechos reservados.</p>
+          <p>© 2026 Seed &amp; Grow Co-op. Todos los derechos reservados.</p>
           <div className="flex items-center gap-4 flex-wrap">
             {onOpenLegalFaq && (
               <button
+                type="button"
                 onClick={onOpenLegalFaq}
                 className="hover:text-[#012d1d] text-[#006c48] transition-colors cursor-pointer flex items-center gap-1 font-bold"
               >
@@ -162,18 +164,83 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegalFaq }) =>
                 <span>Marco Legal &amp; FAQ</span>
               </button>
             )}
-            <a href="#" onClick={(e) => { e.preventDefault(); alert("Seed & Grow opera bajo custodia segregada en contratos inteligentes de red Base y gobernanza colegiada."); }} className="hover:text-[#1d1b19] transition-colors">
+            <button
+              type="button"
+              onClick={() => setInfoModal('terms')}
+              className="hover:text-[#1d1b19] transition-colors cursor-pointer"
+            >
               Términos &amp; Gobernanza
-            </a>
-            <a href="#" onClick={(e) => { e.preventDefault(); alert("Los datos personales y balances de custodia se resguardan bajo cifrado AES-256."); }} className="hover:text-[#1d1b19] transition-colors">
+            </button>
+            <button
+              type="button"
+              onClick={() => setInfoModal('privacy')}
+              className="hover:text-[#1d1b19] transition-colors cursor-pointer"
+            >
               Privacidad de Datos
-            </a>
-            <a href="#" onClick={(e) => { e.preventDefault(); onNavigate('seguimiento'); }} className="hover:text-[#1d1b19] transition-colors">
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('seguimiento')}
+              className="hover:text-[#1d1b19] transition-colors cursor-pointer"
+            >
               Metodología de Impacto
-            </a>
+            </button>
           </div>
         </div>
       </div>
+
+      {/* In-app Legal Info Modal (replaces native browser alert) */}
+      {infoModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs"
+          onClick={() => setInfoModal(null)}
+        >
+          <div
+            className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-[#ece7e2] space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-[#ece7e2] pb-3">
+              <h3 className="font-extrabold text-base text-[#012d1d]">
+                {infoModal === 'terms' ? 'Términos & Gobernanza' : 'Privacidad y Resguardo de Datos'}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setInfoModal(null)}
+                className="w-8 h-8 rounded-full bg-[#f2ede8] hover:bg-[#e2dcd6] flex items-center justify-center text-[#414844] cursor-pointer"
+                aria-label="Cerrar"
+              >
+                <span className="material-symbols-outlined text-base">close</span>
+              </button>
+            </div>
+            <p className="text-xs text-[#414844] leading-relaxed">
+              {infoModal === 'terms'
+                ? 'Seed & Grow opera bajo custodia segregada mediante Fideicomiso Ordinario (Arts. 1666-1700 del CCyCN) y contratos inteligentes Escrow Multi-sig 3/5 en red Base L2. Cada tramo de capital se libera exclusivamente con dictamen pericial colegiado y votación favorable de los aportantes.'
+                : 'Los datos personales, comprobantes KYC/UIF (Ley 25.246) y registros de custodia se resguardan bajo cifrado en tránsito (TLS 1.3) y en reposo (AES-256), conforme a la Ley 25.326 de Protección de Datos Personales de la República Argentina.'}
+            </p>
+            <div className="flex justify-end gap-2 pt-2">
+              {onOpenLegalFaq && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setInfoModal(null);
+                    onOpenLegalFaq();
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-[#f2ede8] hover:bg-[#e5dfd9] text-[#012d1d] text-xs font-bold cursor-pointer"
+                >
+                  Ver Marco Legal Completo
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setInfoModal(null)}
+                className="px-4 py-2 rounded-xl bg-[#012d1d] hover:bg-[#006c48] text-white text-xs font-bold cursor-pointer"
+              >
+                Entendido
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </footer>
   );
 };

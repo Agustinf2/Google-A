@@ -22,6 +22,7 @@ export const HitosEscrowScreen: React.FC<HitosEscrowScreenProps> = ({
   const [voteType, setVoteType] = useState<'favor' | 'contra' | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [showChart, setShowChart] = useState<boolean>(false);
+  const [activeEvidence, setActiveEvidence] = useState<'photos' | 'invoice' | 'hydraulic' | null>(null);
 
   const activeMilestone = BIOFABRICA_MILESTONES.find((m) => m.status === 'audit_active') || BIOFABRICA_MILESTONES[1];
 
@@ -357,7 +358,7 @@ export const HitosEscrowScreen: React.FC<HitosEscrowScreenProps> = ({
               <div className="p-3 rounded-xl bg-surface-container-low border border-outline-variant/30 flex items-center justify-between text-xs">
                 <div className="flex items-center gap-3">
                   <img
-                    src="https://images.unsplash.com/photo-1592417817098-8f3d6910985c?auto=format&fit=crop&w=120&q=80"
+                    src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=120&q=80"
                     alt="Evidencia obra"
                     className="w-10 h-10 rounded-lg object-cover"
                   />
@@ -367,8 +368,9 @@ export const HitosEscrowScreen: React.FC<HitosEscrowScreenProps> = ({
                   </div>
                 </div>
                 <button
-                  onClick={() => alert('Abriendo galería de 6 fotografías en alta resolución')}
-                  className="px-3 py-1 rounded-lg bg-surface hover:bg-surface-container text-on-surface font-semibold text-xs border border-outline-variant/40"
+                  type="button"
+                  onClick={() => setActiveEvidence('photos')}
+                  className="px-3 py-1 rounded-lg bg-surface hover:bg-surface-container text-on-surface font-semibold text-xs border border-outline-variant/40 cursor-pointer"
                 >
                   Ver Fotos
                 </button>
@@ -385,8 +387,9 @@ export const HitosEscrowScreen: React.FC<HitosEscrowScreenProps> = ({
                   </div>
                 </div>
                 <button
-                  onClick={() => alert('Descargando Factura AFIP Electrónica CAE validada')}
-                  className="px-3 py-1 rounded-lg bg-surface hover:bg-surface-container text-on-surface font-semibold text-xs border border-outline-variant/40"
+                  type="button"
+                  onClick={() => setActiveEvidence('invoice')}
+                  className="px-3 py-1 rounded-lg bg-surface hover:bg-surface-container text-on-surface font-semibold text-xs border border-outline-variant/40 cursor-pointer"
                 >
                   Ver Factura
                 </button>
@@ -403,8 +406,9 @@ export const HitosEscrowScreen: React.FC<HitosEscrowScreenProps> = ({
                   </div>
                 </div>
                 <button
-                  onClick={() => alert('Visualizando informe de presión hidráulica')}
-                  className="px-3 py-1 rounded-lg bg-surface hover:bg-surface-container text-on-surface font-semibold text-xs border border-outline-variant/40"
+                  type="button"
+                  onClick={() => setActiveEvidence('hydraulic')}
+                  className="px-3 py-1 rounded-lg bg-surface hover:bg-surface-container text-on-surface font-semibold text-xs border border-outline-variant/40 cursor-pointer"
                 >
                   Ver Acta
                 </button>
@@ -499,6 +503,117 @@ export const HitosEscrowScreen: React.FC<HitosEscrowScreenProps> = ({
           ))}
         </div>
       </div>
+
+      {/* In-app Evidence Preview Modal */}
+      {activeEvidence && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs"
+          onClick={() => setActiveEvidence(null)}
+        >
+          <div
+            className="bg-surface-container-lowest rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-outline-variant/40 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-outline-variant/30 pb-3">
+              <h3 className="font-extrabold text-base text-on-surface">
+                {activeEvidence === 'photos'
+                  ? 'Evidencia Fotográfica Geo-EXIF (Hito 2)'
+                  : activeEvidence === 'invoice'
+                  ? 'Factura Fiscal AFIP Tipo A (#0004-000128)'
+                  : 'Acta de Prueba Manométrica (Cisterna 30.000L)'}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setActiveEvidence(null)}
+                className="w-8 h-8 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface cursor-pointer"
+                aria-label="Cerrar"
+              >
+                <span className="material-symbols-outlined text-base">close</span>
+              </button>
+            </div>
+
+            {activeEvidence === 'photos' && (
+              <div className="space-y-3">
+                <div className="grid grid-cols-3 gap-2">
+                  {BIOFABRICA_PROJECT_DETAILS.secondaryImages.map((imgUrl, idx) => (
+                    <img
+                      key={imgUrl}
+                      src={imgUrl}
+                      alt={`Registro fotográfico ${idx + 1}`}
+                      className="h-24 w-full object-cover rounded-xl border border-outline-variant/30"
+                    />
+                  ))}
+                </div>
+                <p className="text-xs text-on-surface-variant leading-relaxed">
+                  Coordenadas verificadas: <strong>Lat -31.9842, Long -65.0418</strong> (San Javier, Córdoba). Metadatos EXIF íntegros y anclados en IPFS con firma del Ing. Agr. Valentín Morales (Mat. CIAPC 4819).
+                </p>
+              </div>
+            )}
+
+            {activeEvidence === 'invoice' && (
+              <div className="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/30 space-y-2 text-xs">
+                <div className="flex justify-between">
+                  <span className="text-outline">Emisor:</span>
+                  <span className="font-bold text-on-surface">Cuadrilla Constructora San Javier Coop.</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-outline">Comprobante:</span>
+                  <span className="font-mono font-bold text-on-surface">Factura A · 0004-000128</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-outline">CAE Verificado:</span>
+                  <span className="font-mono text-primary font-bold">75418290441208</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-outline">Monto Auditado:</span>
+                  <span className="font-mono font-bold text-on-surface">$5,120.00 USD equivalente</span>
+                </div>
+              </div>
+            )}
+
+            {activeEvidence === 'hydraulic' && (
+              <div className="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/30 space-y-2 text-xs">
+                <div className="flex justify-between">
+                  <span className="text-outline">Ensayo:</span>
+                  <span className="font-bold text-on-surface">Estanqueidad continua 72 horas</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-outline">Capacidad Medida:</span>
+                  <span className="font-mono font-bold text-on-surface">30.000 Litros</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-outline">Pérdida Registrada:</span>
+                  <span className="font-mono font-bold text-primary">0.00% (Conforme)</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-outline">Verificación:</span>
+                  <span className="font-semibold text-on-surface">Ing. Agr. Valentín Morales</span>
+                </div>
+              </div>
+            )}
+
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveEvidence(null);
+                  onNavigate('auditor');
+                }}
+                className="px-3.5 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-bold cursor-pointer"
+              >
+                Ir al Dictamen Pericial
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveEvidence(null)}
+                className="px-4 py-2 rounded-xl bg-primary text-on-primary text-xs font-bold cursor-pointer"
+              >
+                Cerrar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

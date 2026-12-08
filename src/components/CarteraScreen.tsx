@@ -241,8 +241,8 @@ export const CarteraScreen: React.FC<CarteraScreenProps> = ({ onNavigate, onOpen
 
               <div className="flex items-center gap-2">
                 <button
-                  onClick={() => onOpenNftModal ? onOpenNftModal(inv) : alert(`Abriendo certificado NFT de ${inv.title}`)}
-                  className="px-3.5 py-1.5 rounded-lg bg-surface hover:bg-surface-container text-on-surface text-xs font-semibold border border-outline-variant/30 flex items-center gap-1.5 transition"
+                  onClick={() => onOpenNftModal?.(inv)}
+                  className="px-3.5 py-1.5 rounded-lg bg-surface hover:bg-surface-container text-on-surface text-xs font-semibold border border-outline-variant/30 flex items-center gap-1.5 transition cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-sm text-primary">badge</span>
                   Certificado NFT / Smart Contract

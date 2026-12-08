@@ -3,7 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import * as dotenv from 'dotenv';
 import { GoogleGenAI } from '@google/genai';
-import { requireAuth, optionalAuth, type AuthRequest } from './src/middleware/auth.ts';
+import { requireAuth, type AuthRequest } from './src/middleware/auth.ts';
 import {
   getAllLots,
   getLotBySlug,
@@ -69,11 +69,14 @@ app.use(express.json());
     }
   });
 
-  app.post('/api/proposals/:id/vote', async (req, res) => {
+  app.post('/api/proposals/:id/vote', requireAuth, async (req: AuthRequest, res) => {
     try {
       const proposalId = Number(req.params.id);
       const { support } = req.body;
-      const updated = await voteOnProposal(proposalId, Boolean(support));
+      if (!Number.isInteger(proposalId) || proposalId <= 0 || typeof support !== 'boolean') {
+        return res.status(400).json({ success: false, error: 'Invalid proposal ID or vote value' });
+      }
+      const updated = await voteOnProposal(proposalId, support);
       res.json({ success: true, data: updated });
     } catch (error: any) {
       console.error('Error casting vote:', error);
@@ -84,6 +87,9 @@ app.use(express.json());
   app.get('/api/telemetry', async (req, res) => {
     try {
       const lotId = req.query.lotId ? Number(req.query.lotId) : undefined;
+      if (lotId !== undefined && (!Number.isInteger(lotId) || lotId <= 0)) {
+        return res.status(400).json({ success: false, error: 'Invalid lotId parameter' });
+      }
       const telemetry = await getIotTelemetry(lotId);
       res.json({ success: true, data: telemetry });
     } catch (error: any) {
@@ -93,15 +99,15 @@ app.use(express.json());
   });
 
   // Sync user profile upon sign-in (Google / Firebase Auth)
-  app.post('/api/auth/sync', optionalAuth, async (req: AuthRequest, res) => {
+  app.post('/api/auth/sync', requireAuth, async (req: AuthRequest, res) => {
     try {
-      const uid = req.user?.uid || req.body.uid;
-      const email = req.user?.email || req.body.email;
-      const displayName = req.body.displayName;
-      const walletAddress = req.body.walletAddress;
+      const uid = req.user?.uid;
+      const email = req.user?.email;
+      const displayName = typeof req.body.displayName === 'string' ? req.body.displayName.slice(0, 120) : undefined;
+      const walletAddress = typeof req.body.walletAddress === 'string' ? req.body.walletAddress.slice(0, 120) : undefined;
 
       if (!uid || !email) {
-        return res.status(400).json({ success: false, error: 'UID and email are required' });
+        return res.status(401).json({ success: false, error: 'Verified user identity is required' });
       }
 
       const user = await getOrCreateUser(uid, email, displayName, walletAddress);
@@ -112,17 +118,28 @@ app.use(express.json());
     }
   });
 
-  // Record investment
-  app.post('/api/investments', optionalAuth, async (req: AuthRequest, res) => {
+  // Record investment (authenticated users only; UID derived strictly from verified token)
+  app.post('/api/investments', requireAuth, async (req: AuthRequest, res) => {
     try {
-      const uid = req.user?.uid || req.body.uid;
-      const { lotId, tokensPurchased, amountUsd, txHash } = req.body;
+      const uid = req.user?.uid;
+      const lotId = Number(req.body.lotId);
+      const tokensPurchased = Number(req.body.tokensPurchased);
+      const amountUsd = Number(req.body.amountUsd);
+      const txHash = typeof req.body.txHash === 'string' ? req.body.txHash.slice(0, 128) : undefined;
 
-      if (!uid || !lotId || !tokensPurchased || !amountUsd) {
-        return res.status(400).json({ success: false, error: 'Missing investment parameters' });
+      if (
+        !uid ||
+        !Number.isInteger(lotId) ||
+        lotId <= 0 ||
+        !Number.isFinite(tokensPurchased) ||
+        tokensPurchased <= 0 ||
+        !Number.isFinite(amountUsd) ||
+        amountUsd < 10
+      ) {
+        return res.status(400).json({ success: false, error: 'Invalid investment parameters' });
       }
 
-      const investment = await recordInvestment(uid, Number(lotId), Number(tokensPurchased), Number(amountUsd), txHash);
+      const investment = await recordInvestment(uid, lotId, tokensPurchased, amountUsd, txHash);
       res.json({ success: true, data: investment });
     } catch (error: any) {
       console.error('Error recording investment:', error);
