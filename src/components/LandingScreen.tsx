@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ScreenView, UserAccount } from '../types';
-import { INITIAL_PROJECTS, LOGO_URL } from '../data/mockData';
+import { INITIAL_PROJECTS } from '../data/mockData';
 import { LEGAL_FAQS } from '../data/legalFaqData';
 import { ImpactCalculator } from './ImpactCalculator';
 

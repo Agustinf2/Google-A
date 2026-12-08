@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ScreenView } from '../types';
-import { LOGO_URL } from '../data/mockData';
+import { SeedGrowLogo } from './SeedGrowLogo';
 
 interface FooterProps {
   onNavigate: (screen: ScreenView) => void;
@@ -30,11 +30,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegalFaq }) =>
           {/* Brand & mission */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-2 cursor-pointer" onClick={() => onNavigate('explorar')}>
-              <img 
-                alt="Seed & Grow Logo" 
-                className="h-8 w-auto object-contain" 
-                src={LOGO_URL} 
-              />
+              <SeedGrowLogo className="w-8 h-8" />
               <span className="font-bold text-xl text-[#012d1d] tracking-tight">Seed &amp; Grow</span>
             </div>
             <p className="text-[15px] leading-relaxed text-[#414844] max-w-sm">

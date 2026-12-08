@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { signInWithPopup } from 'firebase/auth';
 import { ScreenView, UserAccount } from '../types';
-import { LOGO_URL } from '../data/mockData';
+import { SeedGrowLogo } from './SeedGrowLogo';
 import { auth, googleAuthProvider } from '../lib/firebase.ts';
 
 interface LoginScreenProps {
@@ -170,7 +170,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         {/* Left Form */}
         <div className="lg:col-span-7 p-8 sm:p-12 space-y-6">
           <div className="flex items-center gap-3">
-            <img src={LOGO_URL} alt="Seed & Grow" className="h-10 w-auto object-contain" />
+            <SeedGrowLogo className="w-10 h-10" />
             <span className="font-extrabold text-xl tracking-tight text-primary">Seed & Grow</span>
           </div>
 

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Investment, Project } from '../types';
-import { LOGO_URL } from '../data/mockData';
+import { SeedGrowLogo } from './SeedGrowLogo';
 
 interface NftContractModalProps {
   isOpen: boolean;
@@ -189,7 +189,7 @@ contract SeedGrowEscrowVault is ERC721 {
                       {/* NFT Top Badges */}
                       <div className="flex justify-between items-center text-[10px] font-bold">
                         <div className="flex items-center gap-1.5 bg-black/30 px-2 py-0.5 rounded-md backdrop-blur-md">
-                          <img src={LOGO_URL} alt="Seed & Grow" className="w-3.5 h-3.5 object-contain" />
+                          <SeedGrowLogo className="w-4 h-4" />
                           <span>Seed &amp; Grow</span>
                         </div>
                         <span className="bg-primary-fixed/20 text-primary-fixed px-2 py-0.5 rounded-md font-mono">

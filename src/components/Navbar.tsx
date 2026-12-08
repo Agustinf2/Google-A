@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ScreenView, UserRole, UserAccount } from '../types';
-import { LOGO_URL } from '../data/mockData';
+import { SeedGrowLogo } from './SeedGrowLogo';
 
 interface NavbarProps {
   currentScreen: ScreenView;
@@ -258,7 +258,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex items-center gap-2 shrink-0 cursor-pointer text-left focus:outline-none"
             title="Ir a inicio / portada"
           >
-            <img alt="Seed & Grow Logo" className="h-8 w-auto object-contain" src={LOGO_URL} />
+            <SeedGrowLogo className="w-8 h-8" />
             <span className="font-bold text-xl text-[#012d1d] tracking-tight">Seed &amp; Grow</span>
           </button>
 
